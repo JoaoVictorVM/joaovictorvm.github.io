@@ -8,6 +8,7 @@ const sectionIds = [
   "formacao",
   "projetos",
   "certificados",
+  "videos",
   "blog",
   "agora",
   "atividade",

@@ -4,6 +4,7 @@ import viteReact from "@vitejs/plugin-react";
 import tsConfigPaths from "vite-tsconfig-paths";
 import tailwindcss from "@tailwindcss/vite";
 import { projects } from "./src/features/projects/data/projects";
+import { videos } from "./src/features/videos/data/videos";
 
 export default defineConfig({
   base: "/",
@@ -28,6 +29,10 @@ export default defineConfig({
         // as encontraria.
         ...projects.map((project) => ({
           path: `/projects/${project.id}`,
+          prerender: { enabled: true },
+        })),
+        ...videos.map((video) => ({
+          path: `/videos/${video.id}`,
           prerender: { enabled: true },
         })),
       ],

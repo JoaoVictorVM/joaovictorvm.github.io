@@ -12,6 +12,8 @@ import {
 import { EducationBlock } from "@/features/home/components/EducationBlock";
 import { ProjectGrid } from "@/features/projects/components/ProjectGrid";
 import { projects } from "@/features/projects/data/projects";
+import { VideoGrid } from "@/features/videos/components/VideoGrid";
+import { videos } from "@/features/videos/data/videos";
 import { useI18n } from "@/shared/hooks/useI18n";
 import { useReveal } from "@/shared/hooks/useReveal";
 import { cn } from "@/shared/lib/cn";
@@ -19,13 +21,15 @@ import { cn } from "@/shared/lib/cn";
 const featuredProjects = projects.filter((project) =>
   ["jotta", "lastro", "comporta", "gazua"].includes(project.id),
 );
+const featuredVideos = videos.slice(0, 4);
 
 interface HighlightsColumnProps {
   id: string;
   title: string;
   ctaLabel: string;
-  countLabel: string;
-  ctaTo: "/certificates" | "/projects";
+  /** Quantos itens ficaram fora da home; some quando não sobra nenhum. */
+  countLabel?: string;
+  ctaTo: "/certificates" | "/projects" | "/videos";
   isVisible: boolean;
   children: ReactNode;
 }
@@ -56,7 +60,9 @@ function HighlightsColumn({
           <span>{ctaLabel}</span>
           <ArrowUpRight size={14} aria-hidden className="text-detail" />
         </Link>
-        <span className="text-detail type-decoration">{countLabel}</span>
+        {countLabel && (
+          <span className="text-detail type-decoration">{countLabel}</span>
+        )}
       </div>
     </div>
   );
@@ -102,6 +108,21 @@ export function HighlightsSection() {
           isVisible={isVisible}
         >
           <CertificateHighlights />
+        </HighlightsColumn>
+
+        <HighlightsColumn
+          id="videos"
+          title={highlights.videosTitle}
+          ctaLabel={highlights.videosCta}
+          countLabel={
+            videos.length > featuredVideos.length
+              ? highlights.videosCount(videos.length - featuredVideos.length)
+              : undefined
+          }
+          ctaTo="/videos"
+          isVisible={isVisible}
+        >
+          <VideoGrid videos={featuredVideos} />
         </HighlightsColumn>
 
         <WritingHighlights isVisible={isVisible} />

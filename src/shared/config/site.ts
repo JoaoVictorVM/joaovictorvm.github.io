@@ -44,6 +44,11 @@ export const siteConfig = {
       description:
         "Projetos de front-end e back-end desenvolvidos por João Victor Ventura Martins.",
     },
+    videos: {
+      title: pageTitle("Videos"),
+      description:
+        "Vídeos de João Victor Ventura Martins sobre desenvolvimento, publicados no YouTube.",
+    },
     blog: {
       title: pageTitle("Writing"),
       description:

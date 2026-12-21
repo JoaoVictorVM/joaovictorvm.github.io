@@ -17,8 +17,10 @@ import { Route as SitePrivacyRouteImport } from './routes/_site/privacy'
 import { Route as SiteGamedevRouteImport } from './routes/_site/gamedev'
 import { Route as SiteCertificatesRouteImport } from './routes/_site/certificates'
 import { Route as SiteAboutRouteImport } from './routes/_site/about'
+import { Route as SiteVideosIndexRouteImport } from './routes/_site/videos/index'
 import { Route as SiteProjectsIndexRouteImport } from './routes/_site/projects/index'
 import { Route as SiteBlogIndexRouteImport } from './routes/_site/blog/index'
+import { Route as SiteVideosSlugRouteImport } from './routes/_site/videos/$slug'
 import { Route as SiteProjectsSlugRouteImport } from './routes/_site/projects/$slug'
 import { Route as SiteBlogSlugRouteImport } from './routes/_site/blog/$slug'
 
@@ -61,6 +63,11 @@ const SiteAboutRoute = SiteAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteVideosIndexRoute = SiteVideosIndexRouteImport.update({
+  id: '/videos/',
+  path: '/videos/',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteProjectsIndexRoute = SiteProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
@@ -69,6 +76,11 @@ const SiteProjectsIndexRoute = SiteProjectsIndexRouteImport.update({
 const SiteBlogIndexRoute = SiteBlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteVideosSlugRoute = SiteVideosSlugRouteImport.update({
+  id: '/videos/$slug',
+  path: '/videos/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteProjectsSlugRoute = SiteProjectsSlugRouteImport.update({
@@ -92,8 +104,10 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof SitePrivacyRoute
   '/blog/$slug': typeof SiteBlogSlugRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/videos/$slug': typeof SiteVideosSlugRoute
   '/blog/': typeof SiteBlogIndexRoute
   '/projects/': typeof SiteProjectsIndexRoute
+  '/videos/': typeof SiteVideosIndexRoute
 }
 export interface FileRoutesByTo {
   '/$': typeof SplatRoute
@@ -105,8 +119,10 @@ export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/blog/$slug': typeof SiteBlogSlugRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/videos/$slug': typeof SiteVideosSlugRoute
   '/blog': typeof SiteBlogIndexRoute
   '/projects': typeof SiteProjectsIndexRoute
+  '/videos': typeof SiteVideosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -120,8 +136,10 @@ export interface FileRoutesById {
   '/_site/': typeof SiteIndexRoute
   '/_site/blog/$slug': typeof SiteBlogSlugRoute
   '/_site/projects/$slug': typeof SiteProjectsSlugRoute
+  '/_site/videos/$slug': typeof SiteVideosSlugRoute
   '/_site/blog/': typeof SiteBlogIndexRoute
   '/_site/projects/': typeof SiteProjectsIndexRoute
+  '/_site/videos/': typeof SiteVideosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -135,8 +153,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/blog/$slug'
     | '/projects/$slug'
+    | '/videos/$slug'
     | '/blog/'
     | '/projects/'
+    | '/videos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/$'
@@ -148,8 +168,10 @@ export interface FileRouteTypes {
     | '/'
     | '/blog/$slug'
     | '/projects/$slug'
+    | '/videos/$slug'
     | '/blog'
     | '/projects'
+    | '/videos'
   id:
     | '__root__'
     | '/$'
@@ -162,8 +184,10 @@ export interface FileRouteTypes {
     | '/_site/'
     | '/_site/blog/$slug'
     | '/_site/projects/$slug'
+    | '/_site/videos/$slug'
     | '/_site/blog/'
     | '/_site/projects/'
+    | '/_site/videos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -230,6 +254,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteAboutRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/videos/': {
+      id: '/_site/videos/'
+      path: '/videos'
+      fullPath: '/videos/'
+      preLoaderRoute: typeof SiteVideosIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/projects/': {
       id: '/_site/projects/'
       path: '/projects'
@@ -242,6 +273,13 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog/'
       preLoaderRoute: typeof SiteBlogIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/videos/$slug': {
+      id: '/_site/videos/$slug'
+      path: '/videos/$slug'
+      fullPath: '/videos/$slug'
+      preLoaderRoute: typeof SiteVideosSlugRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/projects/$slug': {
@@ -269,8 +307,10 @@ interface SiteRouteChildren {
   SiteIndexRoute: typeof SiteIndexRoute
   SiteBlogSlugRoute: typeof SiteBlogSlugRoute
   SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
+  SiteVideosSlugRoute: typeof SiteVideosSlugRoute
   SiteBlogIndexRoute: typeof SiteBlogIndexRoute
   SiteProjectsIndexRoute: typeof SiteProjectsIndexRoute
+  SiteVideosIndexRoute: typeof SiteVideosIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
@@ -281,8 +321,10 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteIndexRoute: SiteIndexRoute,
   SiteBlogSlugRoute: SiteBlogSlugRoute,
   SiteProjectsSlugRoute: SiteProjectsSlugRoute,
+  SiteVideosSlugRoute: SiteVideosSlugRoute,
   SiteBlogIndexRoute: SiteBlogIndexRoute,
   SiteProjectsIndexRoute: SiteProjectsIndexRoute,
+  SiteVideosIndexRoute: SiteVideosIndexRoute,
 }
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)

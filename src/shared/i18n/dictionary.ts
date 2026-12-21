@@ -294,6 +294,7 @@ const pt = {
         formacao: "Formação",
         projetos: "Projetos",
         certificados: "Certificados",
+        videos: "Vídeos",
         blog: "Blog",
         agora: "Agora",
         atividade: "Atividade",
@@ -337,6 +338,9 @@ const pt = {
       projectsCta: "Demais Projetos",
       projectsCount: (count: number) => `${String(count)}+ Projetos`,
       certificatesCount: (count: number) => `${String(count)}+ Certificados`,
+      videosTitle: "Vídeos",
+      videosCta: "Todos os vídeos",
+      videosCount: (count: number) => `${String(count)}+ Vídeos`,
       projects: [
         {
           title: "Focuzen",
@@ -677,6 +681,7 @@ const en: Dictionary = {
         formacao: "Education",
         projetos: "Projects",
         certificados: "Certificates",
+        videos: "Videos",
         blog: "Writing",
         agora: "Now",
         atividade: "Activity",
@@ -716,6 +721,9 @@ const en: Dictionary = {
       projectsCta: "Other Projects",
       projectsCount: (count: number) => `${String(count)}+ Projects`,
       certificatesCount: (count: number) => `${String(count)}+ Certificates`,
+      videosTitle: "Videos",
+      videosCta: "All videos",
+      videosCount: (count: number) => `${String(count)}+ Videos`,
       projects: [
         {
           title: "Focuzen",

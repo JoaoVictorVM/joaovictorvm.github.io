@@ -47,6 +47,8 @@ function buildPolicy(scriptHashes) {
     `img-src 'self' data: ${GA_IMG.join(" ")}`,
     `connect-src 'self' ${GA_CONNECT.join(" ")}`,
     "font-src 'self'",
+    // Player dos vídeos (/videos/<slug>), só carrega quando a pessoa clica.
+    "frame-src https://www.youtube-nocookie.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'none'",

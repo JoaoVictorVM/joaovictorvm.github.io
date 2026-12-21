@@ -197,6 +197,16 @@ const pt = {
       empty: "Nenhum projeto com esse filtro.",
     },
   },
+  videos: {
+    title: "Vídeos",
+    subtitle: "Vídeos que publico",
+    backToVideos: "← Vídeos",
+    playLabel: "Assistir",
+    description: "Descrição",
+    resources: "Recursos",
+    transcript: "Transcrição",
+    noResources: "Nenhum recurso para este vídeo.",
+  },
   blog: {
     title: "Blog",
     subtitle: "Textos sobre o que ando estudando e gostando",
@@ -569,6 +579,16 @@ const en: Dictionary = {
       all: "All",
       empty: "No projects match this filter.",
     },
+  },
+  videos: {
+    title: "Videos",
+    subtitle: "Videos I publish",
+    backToVideos: "← Videos",
+    playLabel: "Play",
+    description: "Description",
+    resources: "Resources",
+    transcript: "Transcript",
+    noResources: "No resources for this video.",
   },
   blog: {
     title: "Writing",

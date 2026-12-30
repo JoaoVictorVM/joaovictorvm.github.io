@@ -1,15 +1,12 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
-import { GithubIcon } from "@/components/ui/BrandIcons";
-import { iconButtonClassName } from "@/components/ui/iconButton";
-import { ProjectVideo } from "@/features/projects/components/ProjectVideo";
 import {
-  getProjectLink,
-  type Project,
-} from "@/features/projects/data/projects";
+  ProjectLinkIcons,
+  ProjectLinks,
+} from "@/features/projects/components/ProjectLinks";
+import { ProjectVideo } from "@/features/projects/components/ProjectVideo";
+import type { Project } from "@/features/projects/data/projects";
 import { usePreference } from "@/shared/hooks/usePreference";
-import { useI18n } from "@/shared/hooks/useI18n";
 import { asset } from "@/shared/lib/asset";
 import { cn } from "@/shared/lib/cn";
 
@@ -21,27 +18,6 @@ interface ProjectCardProps {
   emphasis: ProjectCardEmphasis;
   /** Mouse ou foco do teclado entrando (true) ou saindo (false) do card. */
   onFocusChange: (isFocused: boolean) => void;
-}
-
-interface CardIconLinkProps {
-  href: string;
-  label: string;
-  children: ReactNode;
-}
-
-function CardIconLink({ href, label, children }: CardIconLinkProps) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={label}
-      title={label}
-      className={iconButtonClassName}
-    >
-      {children}
-    </a>
-  );
 }
 
 /**
@@ -57,10 +33,7 @@ export function ProjectCard({
 }: ProjectCardProps) {
   const { language } = usePreference();
   const [isHovered, setIsHovered] = useState(false);
-  const t = useI18n().projects;
   const title = project.title[language];
-  const repository = getProjectLink(project, "repository");
-  const live = getProjectLink(project, "live");
   const { cover, previewVideo } = project;
   const coverClassName = cn(
     "pointer-events-none relative z-30 aspect-video w-full rounded-2xl border transition-colors",
@@ -134,18 +107,7 @@ export function ProjectCard({
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-4">
             <span className="type-primary text-text">{title}</span>
-            <div className="flex shrink-0 items-center gap-2">
-              {repository && (
-                <span className={iconButtonClassName}>
-                  <GithubIcon className="size-4" />
-                </span>
-              )}
-              {live && (
-                <span className={iconButtonClassName}>
-                  <ArrowUpRight size={16} />
-                </span>
-              )}
-            </div>
+            <ProjectLinkIcons project={project} />
           </div>
           <p className="text-detail type-decoration">
             {project.summary[language]}
@@ -165,21 +127,7 @@ export function ProjectCard({
               {title}
             </Link>
           </h2>
-          <div className="relative z-10 flex shrink-0 items-center gap-2">
-            {repository && (
-              <CardIconLink
-                href={repository.url}
-                label={`${title} ${t.repositoryLabel}`}
-              >
-                <GithubIcon aria-hidden className="size-4" />
-              </CardIconLink>
-            )}
-            {live && (
-              <CardIconLink href={live.url} label={`${t.liveLabel} ${title}`}>
-                <ArrowUpRight size={16} aria-hidden />
-              </CardIconLink>
-            )}
-          </div>
+          <ProjectLinks project={project} />
         </div>
         <p className="text-detail type-decoration">
           {project.summary[language]}

@@ -60,6 +60,8 @@ export interface Project {
   links?: ProjectLink[];
   /** Capa do card na grade e da página do projeto. */
   cover?: ProjectImage;
+  /** Ícone quadrado (128px) da lista; sem ele, aparece a inicial do nome. */
+  icon?: string;
   previewVideo?: ProjectVideo;
   gallery?: ProjectImage[];
 }
@@ -77,6 +79,7 @@ export const projects: Project[] = [
       en: "Open-source harness that structures AI-assisted development, connecting PRDs, specifications, plans, implementation and verified delivery. Combines agent instructions, skills and a Python runtime, with progressive context loading to give each task only the information it needs. Keeps recoverable JSON state and local checkpoints to resume work across sessions. Offers three execution profiles (manual-classic, lean and strict), configurable quality checks, budget limits and model routing across OpenAI, Anthropic or the provider inherited from the platform. Integrates GitHub and Orca-managed worktrees for autonomous delivery, preserving blocked work for inspection. Planning documents and execution state stay local to the consumer project, and the installer checks for conflicts before copying files. Includes repository checks, self-tests and CI with GitHub Actions.",
     },
     technologies: ["python"],
+    icon: "media/projects/jotta/icon.webp",
     cover: {
       src: "media/projects/jotta/jotta.webp",
       alt: { pt: "Apresentação do Jotta", en: "Jotta overview" },
@@ -112,6 +115,7 @@ export const projects: Project[] = [
       en: "Open-source project in development to structure exploratory testing of web applications with supervised AI agents and evidence-backed conclusions. Built in Python, it brings together a Typer CLI, typed configuration with Pydantic, authentication through Playwright scripts and local SQLite history. Includes a FastAPI demo application with intentionally seeded defects to exercise test flows, alongside text or Markdown missions and skills for exploration, QA heuristics and reproduction. The architecture covers browser tools through MCP, execution policies, persistent memory and traceable reports. The full mission execution runtime and human approval stages remain in development, following the project roadmap.",
     },
     technologies: ["python"],
+    icon: "media/projects/lastro/icon.webp",
     cover: {
       src: "media/projects/lastro/lastro.webp",
       alt: { pt: "Apresentação do Lastro", en: "Lastro overview" },
@@ -150,6 +154,7 @@ export const projects: Project[] = [
       en: "Open-source LLM gateway in development, built in Go. The current version delivers the configuration foundation: a CLI to validate YAML files, check references and resolve secrets from environment variables, .env files or secret files. Publishes a JSON Schema for editor autocomplete and configuration validation. The serve command keeps the configuration active and applies valid changes without restarting; invalid edits are rejected as a whole, preserving the last valid configuration. Secrets are redacted in logs, status and change events. At this stage, the project does not yet open network ports or forward requests. The proxy, authentication, limits, policies, usage metering, alerts, telemetry and admin panel have not been implemented yet.",
     },
     technologies: ["go"],
+    icon: "media/projects/comporta/icon.webp",
     cover: {
       src: "media/projects/comporta/comporta.webp",
       alt: { pt: "Apresentação do Comporta", en: "Comporta overview" },
@@ -177,6 +182,7 @@ export const projects: Project[] = [
       en: "Open-source Agent attack suite in development",
     },
     technologies: [],
+    icon: "media/projects/gazua/icon.webp",
     cover: {
       src: "media/projects/gazua/gazua.webp",
       alt: { pt: "Apresentação do Gazua", en: "Gazua overview" },
@@ -203,6 +209,7 @@ export const projects: Project[] = [
       en: "Browser multiplayer game where participants write, explain and rewrite code to discover how the original idea changes along the way. In Duel mode, two players exchange code snippets, explain what they received and judge each other's interpretation. In Telephone mode, 3 to 8 players alternate between code and descriptions, seeing only the previous step until the shared reveal. Built with strict TypeScript, Vite and Tailwind CSS, with no dedicated backend, it uses WebRTC through Trystero with signaling over public Nostr relays. In group mode, the host coordinates steps, validates answers and sends each participant only the content they need. The architecture separates pure protocol rules, network synchronization, state and screens. Includes a CodeMirror 6 editor with syntax highlighting for eight languages, GSAP animations, sounds synthesized through the Web Audio API and tests with Vitest and jsdom. Distributed as a static package on itch.io, with no registration or installation; code snippets are never executed.",
     },
     technologies: ["typescript"],
+    icon: "media/projects/code-whispers/icon.webp",
     cover: {
       src: "media/projects/code-whispers/cover.webp",
       alt: { pt: "Capa do Code Whispers", en: "Code Whispers cover" },

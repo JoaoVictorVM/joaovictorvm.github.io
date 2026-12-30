@@ -5,26 +5,30 @@ import {
   ProjectCard,
   type ProjectCardEmphasis,
 } from "@/features/projects/components/ProjectCard";
+import { ProjectRow } from "@/features/projects/components/ProjectRow";
 import {
   allProjectsUrl,
   type Project,
 } from "@/features/projects/data/projects";
+import type { ProjectLayout } from "@/features/projects/lib/projectSearch";
 import { useI18n } from "@/shared/hooks/useI18n";
 import { cn } from "@/shared/lib/cn";
 
 interface ProjectGridProps {
   /** Projetos já filtrados. */
   projects: readonly Project[];
+  layout?: ProjectLayout;
   showAllProjectsLink?: boolean;
 }
 
 /**
- * Grade de projetos (2 colunas a partir de `sm`) e o link para todos no GitHub.
- * O card com o mouse (ou o foco do teclado) fica em destaque e os demais
- * esmaecem, como na lista de certificados.
+ * Projetos em grade (2 colunas a partir de `sm`) ou em lista, e o link para
+ * todos no GitHub. O card ou a linha com o mouse (ou o foco do teclado) fica em
+ * destaque e os demais esmaecem, como na lista de certificados.
  */
 export function ProjectGrid({
   projects,
+  layout = "grid",
   showAllProjectsLink = true,
 }: ProjectGridProps) {
   const t = useI18n().projects;
@@ -43,7 +47,20 @@ export function ProjectGrid({
 
   return (
     <div className="flex flex-col gap-12">
-      {projects.length > 0 ? (
+      {projects.length === 0 ? (
+        <p className="text-detail text-sm">{t.controls.empty}</p>
+      ) : layout === "list" ? (
+        <ul className="group/list -my-4">
+          {projects.map((project) => (
+            <li
+              key={project.id}
+              className="transition-opacity duration-200 group-hover/list:not-hover:not-focus-within:opacity-40 group-has-focus-visible/list:not-hover:not-focus-within:opacity-40 motion-reduce:transition-none"
+            >
+              <ProjectRow project={project} />
+            </li>
+          ))}
+        </ul>
+      ) : (
         <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2">
           {projects.map((project) => (
             <li key={project.id}>
@@ -62,8 +79,6 @@ export function ProjectGrid({
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="text-detail text-sm">{t.controls.empty}</p>
       )}
 
       {showAllProjectsLink && (

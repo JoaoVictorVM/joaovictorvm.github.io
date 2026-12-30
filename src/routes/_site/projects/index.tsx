@@ -9,6 +9,7 @@ import {
   filterProjects,
   projects as allProjects,
 } from "@/features/projects/data/projects";
+import { ProjectLayoutToggle } from "@/features/projects/components/ProjectLayoutToggle";
 import { useProjectView } from "@/features/projects/hooks/useProjectView";
 import { validateProjectSearch } from "@/features/projects/lib/projectSearch";
 import { siteConfig } from "@/shared/config/site";
@@ -36,7 +37,12 @@ function ProjectsPage() {
           <PageHeader
             title={projects.title}
             subtitle={projects.subtitle}
-            action={<ProjectControls view={view} />}
+            action={
+              <div className="flex gap-2">
+                <ProjectLayoutToggle view={view} />
+                <ProjectControls view={view} />
+              </div>
+            }
           />
           <div
             ref={ref}
@@ -51,7 +57,7 @@ function ProjectsPage() {
                 view.setFilter(undefined);
               }}
             />
-            <ProjectGrid projects={shown} />
+            <ProjectGrid projects={shown} layout={view.layout} />
           </div>
         </PageColumn>
       </Container>

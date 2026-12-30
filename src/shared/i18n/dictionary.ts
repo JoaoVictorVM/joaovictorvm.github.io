@@ -190,6 +190,11 @@ const pt = {
       one: "projeto",
       other: "projetos",
     },
+    layout: {
+      label: "Visualização",
+      list: "Ver em lista",
+      grid: "Ver em grade",
+    },
     controls: {
       label: "Filtrar projetos",
       activeLabel: "Filtrar projetos (filtro ativo)",
@@ -581,6 +586,11 @@ const en: Dictionary = {
     count: {
       one: "project",
       other: "projects",
+    },
+    layout: {
+      label: "Layout",
+      list: "View as list",
+      grid: "View as grid",
     },
     controls: {
       label: "Filter projects",

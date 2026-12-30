@@ -11,8 +11,14 @@ import {
   getFeaturedCertificates,
 } from "@/features/certificates/data/certificates";
 import { EducationBlock } from "@/features/home/components/EducationBlock";
+import { useHomeProjectLayout } from "@/features/home/hooks/useHomeProjectLayout";
 import { ProjectGrid } from "@/features/projects/components/ProjectGrid";
+import { ProjectLayoutToggle } from "@/features/projects/components/ProjectLayoutToggle";
 import { projects } from "@/features/projects/data/projects";
+import {
+  validateProjectLayoutSearch,
+  type ProjectLayoutSearch,
+} from "@/features/projects/lib/projectSearch";
 import { VideoGrid } from "@/features/videos/components/VideoGrid";
 import { videos } from "@/features/videos/data/videos";
 import { useI18n } from "@/shared/hooks/useI18n";
@@ -32,6 +38,10 @@ interface HighlightsColumnProps {
   /** Quantos itens ficaram fora da home; some quando não sobra nenhum. */
   countLabel?: string;
   ctaTo: "/certificates" | "/projects" | "/videos";
+  /** Estado levado para a página do link (ex.: projetos em lista). */
+  ctaSearch?: ProjectLayoutSearch;
+  /** Controle ao lado do título. */
+  action?: ReactNode;
   isVisible: boolean;
   children: ReactNode;
 }
@@ -43,6 +53,8 @@ function HighlightsColumn({
   ctaLabel,
   countLabel,
   ctaTo,
+  ctaSearch,
+  action,
   isVisible,
   children,
 }: HighlightsColumnProps) {
@@ -54,12 +66,12 @@ function HighlightsColumn({
         isVisible && "visible",
       )}
     >
-      <SectionHeading title={title} description={description} />
+      <SectionHeading title={title} description={description} action={action} />
 
       {children}
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <Link to={ctaTo} className={inlineLinkClass}>
+        <Link to={ctaTo} search={ctaSearch} className={inlineLinkClass}>
           <span>{ctaLabel}</span>
           <ArrowUpRight size={14} aria-hidden className="text-detail" />
         </Link>
@@ -79,6 +91,7 @@ export function HighlightsSection() {
     videos: videosPage,
   } = useI18n();
   const { highlights } = home;
+  const projectView = useHomeProjectLayout();
   const { ref, isVisible } = useReveal<HTMLElement>();
 
   return (
@@ -98,10 +111,13 @@ export function HighlightsSection() {
             projects.length - featuredProjects.length,
           )}
           ctaTo="/projects"
+          ctaSearch={validateProjectLayoutSearch({ view: projectView.layout })}
+          action={<ProjectLayoutToggle view={projectView} />}
           isVisible={isVisible}
         >
           <ProjectGrid
             projects={featuredProjects}
+            layout={projectView.layout}
             showAllProjectsLink={false}
           />
         </HighlightsColumn>

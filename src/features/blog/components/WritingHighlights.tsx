@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { inlineLinkClass } from "@/components/ui/inlineLink";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PostDate } from "@/features/blog/components/PostDate";
 import { getFeaturedPosts } from "@/features/blog/data/posts";
 import { useI18n } from "@/shared/hooks/useI18n";
@@ -23,7 +24,10 @@ export function WritingHighlights({ isVisible }: WritingHighlightsProps) {
         isVisible && "visible",
       )}
     >
-      <h2 className="text-detail type-decoration">{blog.highlightsTitle}</h2>
+      <SectionHeading
+        title={blog.highlightsTitle}
+        description={blog.subtitle}
+      />
 
       <div className="space-y-6">
         {featuredPosts.map((post) => (

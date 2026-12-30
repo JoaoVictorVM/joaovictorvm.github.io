@@ -1,4 +1,5 @@
 import { Container } from "@/components/layout/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { stack } from "@/features/home/data/stack";
 import { useI18n } from "@/shared/hooks/useI18n";
 import { usePreference } from "@/shared/hooks/usePreference";
@@ -19,7 +20,7 @@ export function NowSection() {
       className={cn("section-fade py-20", isVisible && "visible")}
     >
       <Container className="text-text space-y-6">
-        <h2 className="type-primary">{now.title}</h2>
+        <SectionHeading title={now.title} description={now.description} />
 
         {firstParagraph && (
           <p className={cn("text-appear delay-300", isVisible && "visible")}>

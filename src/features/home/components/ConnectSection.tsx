@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { socialLinks } from "@/shared/data/socialLinks";
 import { useI18n } from "@/shared/hooks/useI18n";
 import { useReveal } from "@/shared/hooks/useReveal";
@@ -29,7 +30,12 @@ export function ConnectSection() {
       className={cn("section-fade pb-16", isVisible && "visible")}
     >
       <Container className="text-text">
-        <h2 className="type-primary mb-6">{connect.sectionTitle}</h2>
+        <div className="mb-6">
+          <SectionHeading
+            title={connect.sectionTitle}
+            description={connect.description}
+          />
+        </div>
         {groups.map((group) => (
           <div key={group.id}>
             <div className="group-line" />

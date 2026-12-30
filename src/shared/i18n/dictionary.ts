@@ -319,6 +319,7 @@ const pt = {
     },
     education: {
       title: "Formação",
+      description: "Minha trajetória acadêmica",
       items: [
         {
           course: "Cibersegurança",
@@ -362,6 +363,7 @@ const pt = {
     },
     now: {
       title: "Atualmente",
+      description: "Meus interesses e as tecnologias que uso",
       stackLabel: "Stack",
       paragraphs: [
         "Tenho interesse especial em arquitetura de software, tanto na idealização de System Designs quanto na construção de Design Systems, e venho me aproximando da área de segurança da informação, ampliando meus conhecimentos através de uma graduação em Cybersegurança.",
@@ -369,6 +371,7 @@ const pt = {
     },
     activity: {
       title: "Atividade",
+      description: "Minhas contribuições no GitHub, estudos e leituras",
       /** Resumo do gráfico, também usado como texto alternativo dele. */
       total: (count: string) =>
         `${count} contribuições no GitHub nos últimos 12 meses`,
@@ -381,6 +384,7 @@ const pt = {
     },
     connect: {
       sectionTitle: "Me encontre",
+      description: "Onde me encontrar e como falar comigo",
       title: "Conexões",
       contactTitle: "Contato",
     },
@@ -703,6 +707,7 @@ const en: Dictionary = {
     },
     education: {
       title: "Education",
+      description: "My academic background",
       items: [
         {
           course: "Cybersecurity",
@@ -746,6 +751,7 @@ const en: Dictionary = {
     },
     now: {
       title: "Now",
+      description: "My interests and the technologies I use",
       stackLabel: "Stack",
       paragraphs: [
         "I have a particular interest in software architecture, both in designing systems (System Design) and in building Design Systems, and I have been getting closer to the field of information security, expanding my knowledge through a Cybersecurity degree.",
@@ -753,6 +759,7 @@ const en: Dictionary = {
     },
     activity: {
       title: "Activity",
+      description: "My GitHub contributions, studies and reading",
       total: (count: string) =>
         `${count} GitHub contributions in the last 12 months`,
       legendLess: "Less",
@@ -764,6 +771,7 @@ const en: Dictionary = {
     },
     connect: {
       sectionTitle: "Reach Me",
+      description: "Where to find me and how to get in touch",
       title: "Connect",
       contactTitle: "Contact",
     },

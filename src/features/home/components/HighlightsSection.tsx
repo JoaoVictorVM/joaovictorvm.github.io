@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { inlineLinkClass } from "@/components/ui/inlineLink";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WritingHighlights } from "@/features/blog/components/WritingHighlights";
 import { CertificateHighlights } from "@/features/certificates/components/CertificateHighlights";
 import {
@@ -26,6 +27,7 @@ const featuredVideos = videos.slice(0, 4);
 interface HighlightsColumnProps {
   id: string;
   title: string;
+  description: string;
   ctaLabel: string;
   /** Quantos itens ficaram fora da home; some quando não sobra nenhum. */
   countLabel?: string;
@@ -37,6 +39,7 @@ interface HighlightsColumnProps {
 function HighlightsColumn({
   id,
   title,
+  description,
   ctaLabel,
   countLabel,
   ctaTo,
@@ -51,7 +54,7 @@ function HighlightsColumn({
         isVisible && "visible",
       )}
     >
-      <h2 className="text-detail type-decoration">{title}</h2>
+      <SectionHeading title={title} description={description} />
 
       {children}
 
@@ -69,7 +72,12 @@ function HighlightsColumn({
 }
 
 export function HighlightsSection() {
-  const { home } = useI18n();
+  const {
+    home,
+    projects: projectsPage,
+    certificates: certificatesPage,
+    videos: videosPage,
+  } = useI18n();
   const { highlights } = home;
   const { ref, isVisible } = useReveal<HTMLElement>();
 
@@ -84,6 +92,7 @@ export function HighlightsSection() {
         <HighlightsColumn
           id="projetos"
           title={highlights.projectsTitle}
+          description={projectsPage.subtitle}
           ctaLabel={highlights.projectsCta}
           countLabel={highlights.projectsCount(
             projects.length - featuredProjects.length,
@@ -100,6 +109,7 @@ export function HighlightsSection() {
         <HighlightsColumn
           id="certificados"
           title={highlights.certificatesTitle}
+          description={certificatesPage.subtitle}
           ctaLabel={highlights.certificatesCta}
           countLabel={highlights.certificatesCount(
             certificates.length - getFeaturedCertificates().length,
@@ -113,6 +123,7 @@ export function HighlightsSection() {
         <HighlightsColumn
           id="videos"
           title={highlights.videosTitle}
+          description={videosPage.subtitle}
           ctaLabel={highlights.videosCta}
           countLabel={
             videos.length > featuredVideos.length

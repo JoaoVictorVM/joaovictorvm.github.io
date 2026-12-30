@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { inlineLinkClass } from "@/components/ui/inlineLink";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ActivityEntry } from "@/features/home/components/ActivityEntry";
 import { ContributionGraph } from "@/features/home/components/ContributionGraph";
 import { ContributionLegend } from "@/features/home/components/ContributionLegend";
@@ -37,7 +38,10 @@ export function ActivitySection() {
       className={cn("section-fade pb-20", isVisible && "visible")}
     >
       <Container className="text-text space-y-6">
-        <h2 className="type-primary">{activity.title}</h2>
+        <SectionHeading
+          title={activity.title}
+          description={activity.description}
+        />
 
         {githubActivity && total && (
           <div

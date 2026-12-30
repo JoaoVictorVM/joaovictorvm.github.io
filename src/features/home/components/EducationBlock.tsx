@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useI18n } from "@/shared/hooks/useI18n";
 import { cn } from "@/shared/lib/cn";
 
@@ -17,7 +18,10 @@ export function EducationBlock({ isVisible }: EducationBlockProps) {
         isVisible && "visible",
       )}
     >
-      <h2 className="text-detail type-decoration">{education.title}</h2>
+      <SectionHeading
+        title={education.title}
+        description={education.description}
+      />
 
       <div className="space-y-3">
         {education.items.map((item) => (
